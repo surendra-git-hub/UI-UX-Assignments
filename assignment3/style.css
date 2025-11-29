@@ -1,0 +1,450 @@
+/* --- IMPORT FONTS (Modern Sans-Serif) --- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap");
+
+/* --- RESET & VARIABLES --- */
+:root {
+  /* New Age Palette - NO Purple */
+  --primary-color: #0a4d8c; /* Deep Royal Blue */
+  --secondary-color: #002c54; /* Darker Blue for contrast */
+  --accent-color: #ff6b35; /* Vibrant Coral/Orange */
+  --light-bg: #f4f7f9; /* Very light blue-gray background */
+  --card-bg: #ffffff;
+  --text-dark: #2a2a2a;
+  --text-light: #666666;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Modern soft shadow */
+  --radius: 12px; /* Rounded corners */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", sans-serif; /* Body text font */
+  line-height: 1.7;
+  background-color: var(--light-bg);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+.logo,
+th,
+.btn {
+  font-family: "Poppins", sans-serif; /* Heading font */
+  font-weight: 600;
+}
+
+h1,
+h2 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 3rem auto;
+  /* We removed the white box around the whole container for a cleaner, open look */
+  flex: 1;
+}
+
+/* --- MODERN HEADER & NAV --- */
+header {
+  background-color: var(--secondary-color);
+  padding: 0;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 92%;
+  max-width: 1200px;
+  margin: auto;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--accent-color);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  height: 100%;
+}
+
+nav ul li {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+nav a {
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0 20px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+}
+
+/* Modern Nav Hover Effect */
+nav a:hover {
+  color: var(--white);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-bottom: 3px solid var(--accent-color);
+}
+
+/* --- HOMEPAGE HERO WITH REAL IMAGE --- */
+#hero {
+  /* Using a real Unsplash image with a dark blue overlay */
+  background: linear-gradient(rgba(10, 77, 140, 0.85), rgba(0, 44, 84, 0.9)),
+    url("https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop")
+      no-repeat center center/cover;
+  text-align: center;
+  padding: 6rem 2rem;
+  color: white;
+  border-radius: var(--radius);
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+}
+
+#hero h1 {
+  color: var(--white);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+#hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* --- CONTENT SECTIONS (Cards style) --- */
+.content-card {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  border-top: 4px solid var(--accent-color); /* Accent border */
+}
+
+/* --- MULTIMEDIA CONTAINERS --- */
+.video-container,
+.audio-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  border-radius: var(--radius);
+  overflow: hidden; /* Ensures rounded corners on video */
+  box-shadow: var(--shadow);
+}
+
+video,
+audio {
+  width: 100%;
+  display: block;
+  outline: none;
+}
+
+.audio-msg {
+  background-color: #eef2f6;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  border-left: 5px solid var(--accent-color);
+}
+
+/* --- EVENTS LISTS (Modernized) --- */
+.event-list li {
+  background: var(--card-bg);
+  margin: 15px 0;
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid var(--accent-color);
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.event-list li:hover {
+  transform: translateY(-3px);
+}
+
+.event-list li::before {
+  content: "🔥"; /* Changed icon */
+  font-size: 1.5rem;
+  margin-right: 15px;
+}
+
+ol li {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* --- MODERN TABLE --- */
+.table-container {
+  overflow-x: auto; /* Ensures scroll on small devices */
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 18px 25px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* --- MODERN FORM --- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+label {
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--radius);
+  width: 100%;
+  font-family: inherit;
+  transition: border-color 0.3s;
+  background: #fcfcfc;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  background: var(--white);
+}
+
+/* Modern Button */
+.btn {
+  padding: 15px 30px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 50px; /* Pill shape button */
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  align-self: flex-start;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+}
+
+.btn:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 44, 84, 0.3);
+}
+
+/* --- REAL GALLERY (Modern CSS Grid) --- */
+.gallery-grid {
+  display: grid;
+  /* Advanced grid technique for responsive auto-fitting cards */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.gallery-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  height: 250px; /* Fixed height for uniformity */
+  position: relative;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures realistic images don't stretch */
+  transition: transform 0.5s ease;
+}
+
+/* Image Zoom on Hover */
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Adding a sleek overlay text on hover */
+.gallery-item::after {
+  content: attr(data-caption);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* --- FOOTER --- */
+footer {
+  background-color: var(--secondary-color);
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 3rem 1rem;
+  margin-top: auto;
+}
+
+.footer-content p {
+  margin-bottom: 1rem;
+}
+
+.social-links a {
+  color: var(--accent-color);
+  margin: 0 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem 0;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    margin-top: 1rem;
+    width: 100%;
+  }
+
+  nav ul li {
+    width: 100%;
+    justify-content: center;
+  }
+
+  nav a {
+    padding: 15px;
+    width: 100%;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  nav a:hover {
+    border-bottom: 1px solid var(--accent-color);
+  }
+
+  #hero h1 {
+    font-size: 2rem;
+  }
+
+  .content-card {
+    padding: 1.5rem;
+  }
+
+  /* Responsive Table Trick */
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  tr {
+    border-bottom: 2px solid var(--secondary-color);
+    margin-bottom: 1rem;
+    background: var(--white);
+  }
+  td {
+    border: none;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 50%;
+    text-align: right;
+  }
+  td:before {
+    position: absolute;
+    top: 18px;
+    left: 15px;
+    width: 45%;
+    padding-right: 10px;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: bold;
+    color: var(--primary-color);
+    content: attr(data-label);
+  }
+}

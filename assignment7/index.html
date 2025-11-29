@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment 7: To-Do List</title>
+    <style>
+      /* Basic Page Styling */
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        background-color: #f4f4f9;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      /* Input Form Styling */
+      .input-group {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box; /* Ensures padding doesn't affect width */
+      }
+
+      button#add-btn {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+        border-radius: 4px;
+      }
+
+      button#add-btn:hover {
+        background-color: #218838;
+      }
+
+      /* Task List Styling */
+      .task-item {
+        background: white;
+        border-left: 5px solid #007bff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .task-item h3 {
+        margin: 0 0 5px 0;
+      }
+
+      .task-item p {
+        margin: 0 0 15px 0;
+        color: #555;
+      }
+
+      /* The 'completed' class required by the assignment */
+      .completed {
+        text-decoration: line-through;
+        color: #888;
+      }
+
+      /* Action Buttons Styling */
+      .btn-group button {
+        margin-right: 5px;
+        padding: 5px 10px;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .complete-btn {
+        background-color: #ffc107;
+        color: #000;
+      }
+      .edit-btn {
+        background-color: #17a2b8;
+        color: white;
+      }
+      .delete-btn {
+        background-color: #dc3545;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>To-Do List</h1>
+
+    <div class="input-group">
+      <input type="text" id="task-title" placeholder="Task Title" />
+      <textarea
+        id="task-desc"
+        placeholder="Task Description"
+        rows="3"
+      ></textarea>
+      <button id="add-btn">Add Task</button>
+    </div>
+
+    <div id="taskList"></div>
+
+    <script>
+      // 1. Select DOM elements
+      const addBtn = document.getElementById("add-btn");
+      const taskList = document.getElementById("taskList");
+      const titleInput = document.getElementById("task-title");
+      const descInput = document.getElementById("task-desc");
+
+      // 2. Add Event Listener to the "Add Task" button
+      addBtn.addEventListener("click", function () {
+        const titleValue = titleInput.value;
+        const descValue = descInput.value;
+
+        // Simple validation to prevent empty tasks
+        if (titleValue.trim() === "" || descValue.trim() === "") {
+          alert("Please fill in both the title and description.");
+          return;
+        }
+
+        addTask(titleValue, descValue);
+
+        // Clear inputs after adding
+        titleInput.value = "";
+        descInput.value = "";
+      });
+
+      // 3. Function to create the task
+      function addTask(title, description) {
+        // Create the container div
+        const taskDiv = document.createElement("div");
+        taskDiv.classList.add("task-item");
+
+        // Create Title and Description elements
+        const taskTitle = document.createElement("h3");
+        taskTitle.innerText = title;
+
+        const taskDesc = document.createElement("p");
+        taskDesc.innerText = description;
+
+        // Create Button Container
+        const btnGroup = document.createElement("div");
+        btnGroup.classList.add("btn-group");
+
+        // Create Buttons
+        const completeBtn = document.createElement("button");
+        completeBtn.innerText = "Mark as Completed";
+        completeBtn.classList.add("complete-btn");
+
+        const editBtn = document.createElement("button");
+        editBtn.innerText = "Edit";
+        editBtn.classList.add("edit-btn");
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+        deleteBtn.classList.add("delete-btn");
+
+        // --- FUNCTIONALITY FOR BUTTONS ---
+
+        // A. Mark as Completed Logic
+        completeBtn.addEventListener("click", () => {
+          // Toggle the class on title and description
+          taskTitle.classList.toggle("completed");
+          taskDesc.classList.toggle("completed");
+
+          // Toggle button text
+          if (completeBtn.innerText === "Mark as Completed") {
+            completeBtn.innerText = "Mark as Incomplete";
+          } else {
+            completeBtn.innerText = "Mark as Completed";
+          }
+        });
+
+        // B. Delete Logic
+        deleteBtn.addEventListener("click", () => {
+          taskDiv.remove(); // Removes the specific div from the DOM
+        });
+
+        // C. Edit Logic
+        editBtn.addEventListener("click", () => {
+          if (editBtn.innerText === "Edit") {
+            // SWITCH TO EDIT MODE
+            // Create inputs with current values
+            const editTitleInput = document.createElement("input");
+            editTitleInput.type = "text";
+            editTitleInput.value = taskTitle.innerText;
+            editTitleInput.classList.add("edit-title-input"); // identifier
+
+            const editDescInput = document.createElement("textarea");
+            editDescInput.value = taskDesc.innerText;
+            editDescInput.classList.add("edit-desc-input"); // identifier
+
+            // Replace text with inputs
+            taskDiv.replaceChild(editTitleInput, taskTitle);
+            taskDiv.replaceChild(editDescInput, taskDesc);
+
+            editBtn.innerText = "Save";
+          } else {
+            // SAVE CHANGES
+            // Find the inputs we created
+            const editTitleInput = taskDiv.querySelector(".edit-title-input");
+            const editDescInput = taskDiv.querySelector(".edit-desc-input");
+
+            // Update the original text elements with new values
+            taskTitle.innerText = editTitleInput.value;
+            taskDesc.innerText = editDescInput.value;
+
+            // Swap inputs back to text elements
+            taskDiv.replaceChild(taskTitle, editTitleInput);
+            taskDiv.replaceChild(taskDesc, editDescInput);
+
+            editBtn.innerText = "Edit";
+          }
+        });
+
+        // Append everything to the main task div
+        btnGroup.append(completeBtn, editBtn, deleteBtn);
+        taskDiv.append(taskTitle, taskDesc, btnGroup);
+
+        // Append task div to the list
+        taskList.appendChild(taskDiv);
+      }
+    </script>
+  </body>
+</html>

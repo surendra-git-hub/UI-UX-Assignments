@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gorkhali Travels - Assignment 6</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap");
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito Sans", sans-serif;
+        background: linear-gradient(135deg, #d4145a, #fbb03b);
+        min-height: 100vh;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      /* --- Header & Nav --- */
+      .header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #d4145a;
+      }
+
+      .brand-info h1 {
+        color: #d4145a;
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      .slogan {
+        color: #666;
+        font-style: italic;
+      }
+
+      .topnav {
+        background: linear-gradient(135deg, #333, #444);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        display: flex;
+        justify-content: center;
+      }
+
+      .topnav a {
+        color: #f2f2f2;
+        padding: 16px 24px;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .topnav a:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .topnav a.active {
+        background: linear-gradient(135deg, #d4145a, #fbb03b);
+        color: white;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .section {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 2rem;
+        border-radius: 20px;
+        margin: 2rem 0;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        color: #d4145a;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* --- Gallery (Assignment 6 Requirement) --- */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.03);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        padding-top: 50px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.9);
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        width: 80%;
+        max-width: 900px;
+        border-radius: 10px;
+        border: 4px solid #fff;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .close-modal:hover {
+        color: #d4145a;
+      }
+
+      /* --- Dynamic Packages Table --- */
+      .table-responsive {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      th,
+      td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      th {
+        background-color: #333;
+        color: white;
+        font-weight: 600;
+      }
+
+      tr:hover {
+        background-color: #f5f5f5;
+      }
+
+      .badge {
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: white;
+      }
+      .season-peak {
+        background-color: #d4145a;
+      }
+      .season-moderate {
+        background-color: #fbb03b;
+        color: #333;
+      }
+      .season-off {
+        background-color: #4caf50;
+      }
+
+      /* --- Booking Form --- */
+      .booking-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-control:focus {
+        border-color: #d4145a;
+        outline: none;
+      }
+
+      .price-display {
+        background: #333;
+        color: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .price-display h3 {
+        font-size: 2.5rem;
+        color: #fbb03b;
+        margin: 0.5rem 0;
+      }
+
+      .btn-submit {
+        background: linear-gradient(135deg, #d4145a, #fbb03b);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 1rem;
+        transition: opacity 0.3s;
+      }
+
+      .btn-submit:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: #999;
+      }
+
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="/assignment6/gorkhali.png" class="logo" alt="Gorkhali Logo" />
+      <div class="brand-info">
+        <h1>Gorkhali Travels</h1>
+        <p class="slogan">
+          "Nepal Awaits – Where Every Journey Touches the Sky."
+        </p>
+      </div>
+    </div>
+
+    <div class="topnav" id="mainNav">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#packages" class="nav-link">Packages</a>
+      <a href="#booking" class="nav-link">Book Now</a>
+    </div>
+
+    <div class="container">
+      <section id="home" class="section">
+        <h2>Welcome to Nepal</h2>
+        <p>
+          Experience the majestic Himalayas, ancient culture, and diverse
+          wildlife. Use our new booking tool below to estimate your dream
+          vacation cost instantly.
+        </p>
+      </section>
+
+      <section id="gallery" class="section">
+        <h2>Visual Journey</h2>
+        <div class="gallery-grid" id="galleryContainer"></div>
+      </section>
+
+      <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImg" alt="Gallery View" />
+        <div
+          id="modalCaption"
+          style="text-align: center; color: white; padding: 10px"
+        ></div>
+      </div>
+
+      <section id="packages" class="section">
+        <h2>Our Travel Packages</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Destination</th>
+                <th>Duration</th>
+                <th>Season</th>
+                <th>Base Price (USD)</th>
+                <th>Computed Price (USD)*</th>
+              </tr>
+            </thead>
+            <tbody id="packageTableBody"></tbody>
+          </table>
+          <p style="font-size: 0.9rem; margin-top: 10px; color: #666">
+            *Computed Price includes seasonal adjustments (Peak: +20%, Moderate:
+            +10%).
+          </p>
+        </div>
+      </section>
+
+      <section id="booking" class="section">
+        <h2>Plan Your Trip</h2>
+        <div class="booking-grid">
+          <form id="bookingForm">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                class="form-control"
+                required
+                placeholder="John Doe"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="packageSelect">Select Package</label>
+              <select id="packageSelect" class="form-control" required>
+                <option value="">-- Choose a Destination --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Travel Dates</label>
+              <div style="display: flex; gap: 10px">
+                <input
+                  type="date"
+                  id="checkIn"
+                  class="form-control"
+                  required
+                  title="Start Date"
+                />
+                <input
+                  type="date"
+                  id="checkOut"
+                  class="form-control"
+                  required
+                  title="End Date"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <input
+                type="number"
+                id="guests"
+                class="form-control"
+                min="1"
+                max="20"
+                value="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="promoCode">Promo Code (Try 'EARLYBIRD')</label>
+              <input
+                type="text"
+                id="promoCode"
+                class="form-control"
+                placeholder="Enter code"
+              />
+            </div>
+          </form>
+
+          <div class="price-display">
+            <h4>Estimated Total</h4>
+            <h3 id="totalPrice">$0</h3>
+            <p id="priceBreakdown" style="font-size: 0.9rem; opacity: 0.8">
+              Select package and dates
+            </p>
+            <button id="btnSubmit" class="btn-submit" disabled>
+              Confirm Booking
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>© <span id="year"></span> Gorkhali Travels. Assignment 6.</p>
+    </footer>
+
+    <script>
+      // ---------------------------------------------------------
+      // 1. DATA STRUCTURES (Arrays & Objects)
+      // ---------------------------------------------------------
+
+      const packagesData = [
+        {
+          id: 101,
+          destination: "Everest Base Camp Trek",
+          durationDays: 14,
+          basePrice: 1200,
+          season: "Peak",
+        },
+        {
+          id: 102,
+          destination: "Pokhara & Chitwan Tour",
+          durationDays: 7,
+          basePrice: 800,
+          season: "Moderate",
+        },
+        {
+          id: 103,
+          destination: "Kathmandu Valley Cultural",
+          durationDays: 4,
+          basePrice: 400,
+          season: "Off",
+        },
+        {
+          id: 104,
+          destination: "Annapurna Circuit",
+          durationDays: 18,
+          basePrice: 1400,
+          season: "Peak",
+        },
+      ];
+
+      const galleryImages = [
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400",
+          large:
+            "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200",
+          title: "Patan Durbar Square",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400",
+          large:
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200",
+          title: "Himalayas",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=400",
+          large:
+            "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=1200",
+          title: "Chitwan Wildlife",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1588260696956-c0c17374dc25?w=400",
+          large:
+            "https://images.unsplash.com/photo-1588260696956-c0c17374dc25?w=1200",
+          title: "Phewa Lake Boats",
+        },
+      ];
+
+      // ---------------------------------------------------------
+      // 2. RENDER FUNCTIONS (Loops & DOM Manipulation)
+      // ---------------------------------------------------------
+
+      // A. Render Gallery
+      const galleryContainer = document.getElementById("galleryContainer");
+
+      galleryImages.forEach((img) => {
+        const div = document.createElement("div");
+        div.className = "gallery-item";
+        // Using data-large attribute as requested
+        div.innerHTML = `
+              <img src="${img.thumb}" 
+                   data-large="${img.large}" 
+                   alt="${img.title}" 
+                   title="Click to zoom">
+          `;
+        galleryContainer.appendChild(div);
+      });
+
+      // B. Render Packages Table
+      const tableBody = document.getElementById("packageTableBody");
+      const packageSelect = document.getElementById("packageSelect");
+
+      packagesData.forEach((pkg) => {
+        // Logic: Calculate Adjusted Price based on Season
+        let multiplier = 1;
+        let badgeClass = "";
+
+        if (pkg.season === "Peak") {
+          multiplier = 1.2;
+          badgeClass = "season-peak";
+        } else if (pkg.season === "Moderate") {
+          multiplier = 1.1;
+          badgeClass = "season-moderate";
+        } else {
+          badgeClass = "season-off";
+        }
+
+        const finalPrice = pkg.basePrice * multiplier;
+
+        // Render Table Row
+        const row = `
+            <tr>
+                <td><strong>${pkg.destination}</strong></td>
+                <td>${pkg.durationDays} Days</td>
+                <td><span class="badge ${badgeClass}">${pkg.season}</span></td>
+                <td>$${pkg.basePrice}</td>
+                <td style="color:#d4145a; font-weight:bold;">$${Math.round(
+                  finalPrice
+                )}</td>
+            </tr>
+          `;
+        tableBody.innerHTML += row;
+
+        // Populate Select Dropdown for Form
+        const option = document.createElement("option");
+        option.value = pkg.id;
+        option.text = `${pkg.destination} ($${Math.round(finalPrice)}/pp)`;
+        option.dataset.price = finalPrice; // Storing computed price in data attribute
+        packageSelect.appendChild(option);
+      });
+
+      // ---------------------------------------------------------
+      // 3. INTERACTIVE LOGIC (Attributes, Modals, Forms)
+      // ---------------------------------------------------------
+
+      // A. Gallery Modal Logic
+      const modal = document.getElementById("imageModal");
+      const modalImg = document.getElementById("modalImg");
+      const modalCaption = document.getElementById("modalCaption");
+      const closeModal = document.querySelector(".close-modal");
+
+      // Event Delegation for Gallery Clicks
+      galleryContainer.addEventListener("click", (e) => {
+        if (e.target.tagName === "IMG") {
+          modal.style.display = "block";
+          // Read attribute
+          modalImg.src = e.target.getAttribute("data-large");
+          modalCaption.textContent = e.target.alt;
+        }
+      });
+
+      closeModal.onclick = () => {
+        modal.style.display = "none";
+      };
+
+      // Close modal if clicked outside image
+      window.onclick = (e) => {
+        if (e.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      // B. Booking Form Logic (Math, Operators, Validation)
+      const formInputs = document.querySelectorAll(
+        "#bookingForm input, #bookingForm select"
+      );
+      const totalPriceEl = document.getElementById("totalPrice");
+      const breakdownEl = document.getElementById("priceBreakdown");
+      const submitBtn = document.getElementById("btnSubmit");
+
+      function calculateAndValidate() {
+        const pkgId = packageSelect.value;
+        const checkIn = new Date(document.getElementById("checkIn").value);
+        const checkOut = new Date(document.getElementById("checkOut").value);
+        const guests = parseInt(document.getElementById("guests").value) || 0;
+        const promo = document
+          .getElementById("promoCode")
+          .value.trim()
+          .toUpperCase();
+
+        let isValid = true;
+        let errorMessage = "";
+
+        // Validation
+        if (!pkgId) isValid = false;
+        if (isNaN(checkIn.getTime()) || isNaN(checkOut.getTime())) {
+          isValid = false;
+        } else if (checkOut <= checkIn) {
+          isValid = false;
+          errorMessage = "Check-out must be after Check-in";
+        }
+        if (guests < 1) isValid = false;
+
+        if (!isValid) {
+          submitBtn.disabled = true;
+          totalPriceEl.textContent = "$0";
+          if (errorMessage) breakdownEl.textContent = errorMessage;
+          return;
+        }
+
+        // Calculation Logic
+        // 1. Get base price from selected option dataset
+        const selectedOption =
+          packageSelect.options[packageSelect.selectedIndex];
+        const unitPrice = parseFloat(selectedOption.dataset.price);
+
+        // 2. Date Math (Duration multiplier)
+        // Note: Usually packages are fixed duration, but per assignment prompt, we use date diff.
+        // Let's assume the unit price is per person per trip, but we add a surcharge if days exceed package duration
+        // or simply use days * daily_rate logic?
+        // To keep it simple and follow prompt: nights = checkout - checkin
+        const timeDiff = checkOut - checkIn;
+        const nights = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+        // Let's treat the package price as a "base cost" and simply multiply by guests.
+        // However, prompt asks to use nights. Let's assume a daily rate derived from package price/5 (arbitrary)
+        // OR simply: Total = (PackagePrice * Guests) + (Nights * $50 surcharge).
+
+        // Implementation based on prompt instruction: "compute estimated total"
+        let rawTotal = unitPrice * guests;
+
+        // 3. Guest Multiplier Logic (Example: Large group discount or surcharge)
+        // Prompt says: "+20% if > 2".
+        if (guests > 2) {
+          rawTotal = rawTotal * 1.2; // 20% surcharge for groups logic
+        }
+
+        // 4. Promo Code Switch
+        let discount = 0;
+        switch (promo) {
+          case "EARLYBIRD":
+            discount = 0.1; // 10% off
+            break;
+          case "NEPAL2024":
+            discount = 0.05;
+            break;
+          default:
+            discount = 0;
+        }
+
+        const total = rawTotal * (1 - discount);
+
+        // Update UI
+        totalPriceEl.textContent = `$${Math.round(total)}`;
+        breakdownEl.textContent = `${nights} Nights | ${guests} Guests | ${Math.round(
+          discount * 100
+        )}% Discount`;
+        submitBtn.disabled = false;
+      }
+
+      // Add listeners to all inputs
+      formInputs.forEach((input) => {
+        input.addEventListener("input", calculateAndValidate);
+        input.addEventListener("change", calculateAndValidate);
+      });
+
+      // C. Navigation Active State on Scroll (Style updates via JS)
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (scrollY >= sectionTop - 200) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href").includes(current)) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // Set Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

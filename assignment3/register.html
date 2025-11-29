@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Innovate 2025</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">City<span>College</span> Innovate</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="content-card">
+        <h2>Participant Registration</h2>
+        <p style="margin-bottom: 2rem">
+          Secure your spot. Fields marked with * are mandatory.
+        </p>
+
+        <form action="#" method="POST">
+          <div>
+            <label for="name">Full Legal Name *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Jane Doe"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="email">University / College Email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="jane.doe@university.edu"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="event-select">Primary Event Selection *</label>
+            <select id="event-select" name="event">
+              <option value="" disabled selected>
+                Select your main event...
+              </option>
+              <option value="hackathon">24Hr Hackathon</option>
+              <option value="robowars">RoboWars Arena</option>
+              <option value="ai-summit">AI/ML Summit</option>
+              <option value="esports">Esports Championship</option>
+            </select>
+          </div>
+
+          <div>
+            <label>T-Shirt Size (Unisex)</label>
+            <div style="display: flex; gap: 15px; margin-top: 10px">
+              <label style="font-weight: normal; cursor: pointer"
+                ><input type="radio" name="size" value="S" /> S</label
+              >
+              <label style="font-weight: normal; cursor: pointer"
+                ><input type="radio" name="size" value="M" checked /> M</label
+              >
+              <label style="font-weight: normal; cursor: pointer"
+                ><input type="radio" name="size" value="L" /> L</label
+              >
+              <label style="font-weight: normal; cursor: pointer"
+                ><input type="radio" name="size" value="XL" /> XL</label
+              >
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px">
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              required
+              style="width: auto"
+            />
+            <label for="terms" style="margin: 0; font-weight: normal"
+              >I agree to the event code of conduct and rules.</label
+            >
+          </div>
+
+          <button type="submit" class="btn">Complete Registration</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2025 City College Innovate.</p>
+      </div>
+    </footer>
+  </body>
+</html>
